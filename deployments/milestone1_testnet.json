@@ -1,0 +1,21 @@
+{
+  "network": "BSC Testnet",
+  "chainId": 97,
+  "deployer": "0x64FCd6501812Eea4f161079Eb3F3De0C56C85E5E",
+  "timestamp": 1734087151,
+  "contracts": {
+    "EPHToken": "0x8CA9fec9769Db6090102AA3378678a9c67332ACE",
+    "LCVToken": "0xf82c27DD09f4D5Bd72bef327CDC8a7E86036344d",
+    "Treasury": "0x19998e603d24C1597C6c6178a380e36Da2302c00"
+  },
+  "balances": {
+    "EPH": "1000000000",
+    "LCV": "21000000"
+  },
+  "links": {
+    "EPHToken": "https://testnet.bscscan.com/address/0x8CA9fec9769Db6090102AA3378678a9c67332ACE",
+    "LCVToken": "https://testnet.bscscan.com/address/0xf82c27DD09f4D5Bd72bef327CDC8a7E86036344d",
+    "Treasury": "https://testnet.bscscan.com/address/0x19998e603d24C1597C6c6178a380e36Da2302c00"
+  }
+}
+

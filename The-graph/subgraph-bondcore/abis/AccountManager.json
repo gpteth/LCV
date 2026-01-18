@@ -1,0 +1,14 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "referrer", "type": "address" },
+      { "indexed": true, "internalType": "address", "name": "wallet", "type": "address" }
+    ],
+    "name": "Registered",
+    "type": "event"
+  }
+]
+
+

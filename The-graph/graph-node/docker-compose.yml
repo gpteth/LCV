@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: lcv-graph-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: graph-node
+      POSTGRES_PASSWORD: let-me-in
+      POSTGRES_DB: graph-node
+      # Graph Node 强制要求数据库 collation= C（否则会 panic 并反复重启）
+      # 注意：只在“初始化数据目录”时生效；若你已经跑过，需要 docker compose down -v 重新初始化
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+      LANG: C
+      LC_ALL: C
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ipfs:
+    image: ipfs/kubo:v0.30.0
+    container_name: lcv-graph-ipfs
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs_data:/data/ipfs
+
+  graph-node:
+    image: graphprotocol/graph-node:v0.36.0
+    container_name: lcv-graph-node
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - ipfs
+    ports:
+      - "8000:8000" # GraphQL
+      - "8001:8001" # GraphQL subscriptions (WS) - 部署方式不同可能不可用，但保留端口
+      - "8020:8020" # admin
+      - "8030:8030" # index node
+      - "8040:8040" # metrics
+    extra_hosts:
+      # 让容器内能访问宿主机的 Anvil
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - .env
+    environment:
+      postgres_host: postgres
+      postgres_user: graph-node
+      postgres_pass: let-me-in
+      postgres_db: graph-node
+      ipfs: "ipfs:5001"
+      # Graph Node 需要 IPFS API（5001）+ IPFS Gateway（8080）
+      # 不配 gateway 可能导致启动卡住/CLI create、deploy 出现 ECONNRESET
+      ipfs_gateway: "http://ipfs:8080"
+      # 关键：ethereum network 名称必须与 subgraph.yaml 的 network 对应
+      ethereum: "${GRAPH_ETHEREUM_NETWORK:-anvil}:${ANVIL_RPC:-http://host.docker.internal:8558}"
+      GRAPH_LOG: info
+
+volumes:
+  postgres_data:
+  ipfs_data:
+
+

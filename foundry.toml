@@ -1,0 +1,59 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+remappings = [
+    "@openzeppelin/=lib/openzeppelin-contracts/",
+    "@openzeppelin-upgradeable/=lib/openzeppelin-contracts-upgradeable/"
+]
+
+# 允许测试/脚本在指定目录读写文件（用于 Merkle JSON 产物演示等）
+fs_permissions = [
+    { access = "read-write", path = "./testdata" },
+    { access = "read-write", path = "./deployments" }
+]
+
+# Solidity 编译器版本
+solc_version = "0.8.27"
+
+# 优化设置
+optimizer = true
+optimizer_runs = 200  # 必须与部署时一致才能验证
+via_ir = true  # 核心合约（BondCore等）需要 via_ir
+
+# 快速编译 profile（日常开发用：无优化，极快，只编译 src）
+# 用法: FOUNDRY_PROFILE=fast forge build
+# 或设置别名: alias fb="FOUNDRY_PROFILE=fast forge build"
+[profile.fast]
+optimizer = false
+via_ir = false
+# 只编译核心合约，排除测试和脚本
+test = "test/ignore"
+script = "script/ignore"
+# 跳过不需要的检查
+deny_warnings = false
+gas_reports = []
+# 使用更少的 solc 实例
+sparse_mode = true
+
+# BSC 测试网配置
+[rpc_endpoints]
+bsc_testnet = "https://data-seed-prebsc-1-s1.binance.org:8545/"
+bsc_mainnet = "https://bsc-dataseed1.binance.org/"
+
+# Etherscan API Key（用于验证合约）
+# BSCScan 使用相同的 API
+[etherscan]
+# 注意：如果这里直接写 ${BSCSCAN_API_KEY}，在本地跑 anvil / forge script 即使不 verify 也可能报“环境变量不存在”。
+# 所以改成可选：本地默认空 key；需要 verify 时再在命令行显式传入或导出 BSCSCAN_API_KEY。
+bsc_testnet = { key = "", chain = 97, url = "https://api-testnet.bscscan.com/api" }
+bsc_mainnet = { key = "", chain = 56, url = "https://api.bscscan.com/api" }
+
+# 测试配置
+[profile.default.fuzz]
+runs = 256
+
+[profile.default.invariant]
+runs = 256
+depth = 15
+fail_on_revert = true

@@ -1,0 +1,16 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "bondId", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "user", "type": "address" },
+      { "indexed": false, "internalType": "uint8", "name": "packageId", "type": "uint8" },
+      { "indexed": false, "internalType": "uint256", "name": "amountU", "type": "uint256" },
+      { "indexed": false, "internalType": "bool", "name": "useInternal", "type": "bool" }
+    ],
+    "name": "BondCreated",
+    "type": "event"
+  }
+]
+
+

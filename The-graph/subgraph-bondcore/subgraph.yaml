@@ -1,0 +1,55 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+
+dataSources:
+  - kind: ethereum/contract
+    name: BondCore
+    network: anvil
+    source:
+      # 默认取 31337 的 BondCore（与你的 deployments.json 一致）
+      # 如果你要监听 8559(31338)，请运行：
+      #   bash The-graph/scripts/sync-bondcore-from-deployments.sh 8559
+      address: "0x5133BBdfCCa3Eb4F739D599ee4eC45cBCD0E16c5"
+      abi: BondCore
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - BondOrder
+        - Account
+      abis:
+        - name: BondCore
+          file: ./abis/BondCore.json
+      eventHandlers:
+        - event: BondCreated(indexed uint256,indexed address,uint8,uint256,bool)
+          handler: handleBondCreated
+      file: ./src/mapping.ts
+
+  - kind: ethereum/contract
+    name: AccountManager
+    network: anvil
+    source:
+      # 默认取 31337 的 AccountManager（与你的 deployments.json 一致）
+      # 如果你要监听 8559(31338)，请运行：
+      #   bash The-graph/scripts/sync-bondcore-from-deployments.sh 8559
+      address: "0x02df3a3F960393F5B349E40A599FEda91a7cc1A7"
+      abi: AccountManager
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Account
+      abis:
+        - name: AccountManager
+          file: ./abis/AccountManager.json
+      eventHandlers:
+        - event: Registered(indexed address,indexed address,indexed address)
+          handler: handleRegistered
+      file: ./src/mapping.ts
+
+

@@ -1,0 +1,37 @@
+type BondOrder @entity {
+  "txHash-logIndex（天然去重）"
+  id: ID!
+
+  bondId: BigInt!
+  user: Bytes!
+  packageId: Int!
+  amountU: BigInt!
+  useInternal: Boolean!
+
+  txHash: Bytes!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+"""
+账号注册信息（用于后端：输入 EOA -> 判断是否注册，并返回上级 referrer）
+
+- id = userEOA（小写 0x...）
+- 若未注册：GraphQL 查询 account(id) 返回 null
+"""
+type Account @entity {
+  "userEOA（小写 0x...）"
+  id: ID!
+
+  "上级推荐人（EOA）"
+  referrer: Bytes!
+
+  "对应的 UserWallet 地址"
+  wallet: Bytes!
+
+  txHash: Bytes!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+

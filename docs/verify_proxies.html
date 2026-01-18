@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BSCScan 代理合约批量验证</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a2e; color: #eee; }
+        h1 { color: #4ecca3; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .btn { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin: 5px; 
+            background: #4ecca3; 
+            color: #1a1a2e; 
+            text-decoration: none; 
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .btn:hover { background: #3db892; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #16213e; color: #4ecca3; }
+        .status { color: #ffd700; }
+        #openAll { 
+            background: #e94560; 
+            padding: 15px 30px; 
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        #openAll:hover { background: #c73e54; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 BSCScan 代理合约批量验证</h1>
+        <p>点击每个按钮验证对应的代理合约，或点击下方按钮一次性打开所有链接。</p>
+        
+        <button id="openAll" class="btn" onclick="openAllLinks()">🚀 一次性打开所有验证链接</button>
+        
+        <table>
+            <tr>
+                <th>#</th>
+                <th>合约名称</th>
+                <th>操作</th>
+            </tr>
+            <tr><td>1</td><td>USDT</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0xFc812102969865C3C4C76f54720056718Dd4d5C9" target="_blank">验证</a></td></tr>
+            <tr><td>2</td><td>LCVToken</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x391b06cFb428B929768746905650E09fbBaEd8CF" target="_blank">验证</a></td></tr>
+            <tr><td>3</td><td>Treasury</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x0ca9F940a4CA174229AE730bbEba133585613AfF" target="_blank">验证</a></td></tr>
+            <tr><td>4</td><td>AccountManager</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x1cd63e485249b0a978F7793088EC1AB5Fc40DE31" target="_blank">验证</a></td></tr>
+            <tr><td>5</td><td>NodeManager</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0xE117133542026e17b915214f8e148919eBC437E6" target="_blank">验证</a></td></tr>
+            <tr><td>6</td><td>BondCore</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x11BdB84a1418C0aDF684D9435900cafBdC0e0D65" target="_blank">验证</a></td></tr>
+            <tr><td>7</td><td>BondPackages</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x25Fe7E229a764Cf2d9751A8FB5ca3Bcf971A94F0" target="_blank">验证</a></td></tr>
+            <tr><td>8</td><td>BuyNode</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x9D58c97b38b793FFb83b1D188F5355802C4f0FC6" target="_blank">验证</a></td></tr>
+            <tr><td>9</td><td>ThreeBuyNode</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x65b4114f1F76a5D4ad0f62c8C4A53a70E7be757a" target="_blank">验证</a></td></tr>
+            <tr><td>10</td><td>InteractionContract</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x777D8967fbBf49A9b0e8DF88856600e28823aF97" target="_blank">验证</a></td></tr>
+            <tr><td>11</td><td>UserWalletFactory</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x2e110281a0503D3ECED3739d6A91264CcA3f55EE" target="_blank">验证</a></td></tr>
+            <tr><td>12</td><td>RewardDistributor</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x7A578587280176bFD9f6d6F0c45a37D5e4D0e932" target="_blank">验证</a></td></tr>
+            <tr><td>13</td><td>PerformanceReward</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0xcf75D62A60785f12c4D28fbE534E634ccbecFCe0" target="_blank">验证</a></td></tr>
+            <tr><td>14</td><td>ReferralReward</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0xd56Fa6f486BbA38A6F0194bf3F0cA18883fD8851" target="_blank">验证</a></td></tr>
+            <tr><td>15</td><td>NodeReward</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0xF7778116cb478BDA9E9e966D1c3380FAAc8Eb185" target="_blank">验证</a></td></tr>
+            <tr><td>16</td><td>BombPool</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0xe283169e2c64Ac12aA98c3dC726602BDCaB6e022" target="_blank">验证</a></td></tr>
+            <tr><td>17</td><td>OnchainRewardsController</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x1DaD02164Aaa5FFf4eD7d78cA91cfd7dE81AAd24" target="_blank">验证</a></td></tr>
+            <tr><td>18</td><td>LiquidityManager</td><td><a class="btn verify-link" href="https://testnet.bscscan.com/proxyContractChecker?a=0x5cFd52971643a865f84BDc120e628F6b409cAbf7" target="_blank">验证</a></td></tr>
+        </table>
+        
+        <h2 style="margin-top: 30px;">📝 验证步骤</h2>
+        <ol>
+            <li>点击每个"验证"按钮</li>
+            <li>在打开的页面中，点击 <strong>"Verify"</strong> 按钮</li>
+            <li>等待几秒钟，显示 "Successfully linked" 即完成</li>
+            <li>重复以上步骤直到所有合约验证完成</li>
+        </ol>
+    </div>
+    
+    <script>
+        function openAllLinks() {
+            const links = document.querySelectorAll('.verify-link');
+            let delay = 0;
+            links.forEach((link, index) => {
+                setTimeout(() => {
+                    window.open(link.href, '_blank');
+                }, delay);
+                delay += 500; // 每个链接间隔 500ms
+            });
+        }
+    </script>
+</body>
+</html>
+
